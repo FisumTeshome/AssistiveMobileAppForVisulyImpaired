@@ -1,0 +1,10 @@
+# Optional full PyTorch + Ultralytics stack for .pt inference or ONNX/OpenVINO/TFLite export
+-r requirements.txt
+torch==2.5.1
+torchvision==0.20.1
+ultralytics==8.3.70
+onnx==1.17.0
+onnxslim==0.1.48
+protobuf==5.29.3
+pytest==8.3.4
+

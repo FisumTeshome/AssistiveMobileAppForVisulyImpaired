@@ -1,3 +1,10 @@
-torch
-ultralytics
-opencv-python
+# Pinned production CPU inference runtime (slim ONNX Runtime deployment)
+Flask==3.1.0
+flask-cors==5.0.1
+gunicorn==23.0.0
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+Pillow==11.1.0
+onnxruntime==1.20.1
+protobuf==5.29.3
+python-dotenv==1.0.1

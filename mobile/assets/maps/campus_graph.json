@@ -1,0 +1,830 @@
+{
+  "schema_version": "1.0",
+  "name": "GuideSight Sample Campus Map",
+  "description": "Walkable pedestrian campus network for offline routing, voice POI search, and demo replay",
+  "bounds": {
+    "min_lat": 9.046,
+    "max_lat": 9.049,
+    "min_lng": 38.7618,
+    "max_lng": 38.7652
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "lat": 9.046,
+      "lng": 38.7635,
+      "label": "Main Gate Plaza",
+      "tactile_paving": true,
+      "has_crossing": true
+    },
+    {
+      "id": "n2",
+      "lat": 9.046,
+      "lng": 38.7625,
+      "label": "South West Corner",
+      "tactile_paving": true,
+      "has_crossing": true
+    },
+    {
+      "id": "n3",
+      "lat": 9.046,
+      "lng": 38.7645,
+      "label": "South East Bus Plaza",
+      "tactile_paving": true,
+      "has_crossing": true
+    },
+    {
+      "id": "n4",
+      "lat": 9.0465,
+      "lng": 38.7635,
+      "label": "South Courtyard",
+      "tactile_paving": true,
+      "has_crossing": false
+    },
+    {
+      "id": "n5",
+      "lat": 9.0465,
+      "lng": 38.7625,
+      "label": "West Bookstore Walk",
+      "tactile_paving": false,
+      "has_crossing": false
+    },
+    {
+      "id": "n6",
+      "lat": 9.0465,
+      "lng": 38.7645,
+      "label": "East Clinic Walk",
+      "tactile_paving": true,
+      "has_crossing": false
+    },
+    {
+      "id": "n7",
+      "lat": 9.047,
+      "lng": 38.7635,
+      "label": "Central Fountain Plaza",
+      "tactile_paving": true,
+      "has_crossing": false
+    },
+    {
+      "id": "n8",
+      "lat": 9.047,
+      "lng": 38.7625,
+      "label": "Admin Square",
+      "tactile_paving": true,
+      "has_crossing": false
+    },
+    {
+      "id": "n9",
+      "lat": 9.047,
+      "lng": 38.7645,
+      "label": "Pharmacy Junction",
+      "tactile_paving": true,
+      "has_crossing": false
+    },
+    {
+      "id": "n10",
+      "lat": 9.047,
+      "lng": 38.7618,
+      "label": "West Gate Path",
+      "tactile_paving": false,
+      "has_crossing": true
+    },
+    {
+      "id": "n11",
+      "lat": 9.047,
+      "lng": 38.7652,
+      "label": "East Park Edge",
+      "tactile_paving": false,
+      "has_crossing": false
+    },
+    {
+      "id": "n12",
+      "lat": 9.0475,
+      "lng": 38.7635,
+      "label": "Library Terrace",
+      "tactile_paving": true,
+      "has_crossing": false
+    },
+    {
+      "id": "n13",
+      "lat": 9.0475,
+      "lng": 38.7625,
+      "label": "Student Cafe Walk",
+      "tactile_paving": true,
+      "has_crossing": false
+    },
+    {
+      "id": "n14",
+      "lat": 9.0475,
+      "lng": 38.7645,
+      "label": "Science Promenade South",
+      "tactile_paving": true,
+      "has_crossing": false
+    },
+    {
+      "id": "n15",
+      "lat": 9.0475,
+      "lng": 38.7652,
+      "label": "Central Park Walk",
+      "tactile_paving": false,
+      "has_crossing": false
+    },
+    {
+      "id": "n16",
+      "lat": 9.048,
+      "lng": 38.7635,
+      "label": "North Lawn Crossing",
+      "tactile_paving": true,
+      "has_crossing": false
+    },
+    {
+      "id": "n17",
+      "lat": 9.048,
+      "lng": 38.7625,
+      "label": "Social Science Plaza",
+      "tactile_paving": true,
+      "has_crossing": false
+    },
+    {
+      "id": "n18",
+      "lat": 9.048,
+      "lng": 38.7645,
+      "label": "Science Building Entrance",
+      "tactile_paving": true,
+      "has_crossing": false
+    },
+    {
+      "id": "n19",
+      "lat": 9.048,
+      "lng": 38.7618,
+      "label": "Law Library Court",
+      "tactile_paving": false,
+      "has_crossing": false
+    },
+    {
+      "id": "n20",
+      "lat": 9.0485,
+      "lng": 38.7635,
+      "label": "North Avenue Mid",
+      "tactile_paving": true,
+      "has_crossing": true
+    },
+    {
+      "id": "n21",
+      "lat": 9.0485,
+      "lng": 38.7625,
+      "label": "Auditorium Walk",
+      "tactile_paving": true,
+      "has_crossing": false
+    },
+    {
+      "id": "n22",
+      "lat": 9.0485,
+      "lng": 38.7645,
+      "label": "Engineering Quad",
+      "tactile_paving": true,
+      "has_crossing": false
+    },
+    {
+      "id": "n23",
+      "lat": 9.049,
+      "lng": 38.7635,
+      "label": "North Gate Plaza",
+      "tactile_paving": true,
+      "has_crossing": true
+    },
+    {
+      "id": "n24",
+      "lat": 9.049,
+      "lng": 38.7645,
+      "label": "North Bus Stop",
+      "tactile_paving": true,
+      "has_crossing": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "length_m": 109.81,
+      "street_name": "South Perimeter Path",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n3",
+      "length_m": 109.81,
+      "street_name": "South Perimeter Path",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": "Pedestrian crossing near bus bay"
+    },
+    {
+      "id": "e3",
+      "from": "n1",
+      "to": "n4",
+      "length_m": 55.6,
+      "street_name": "Central Promenade",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e4",
+      "from": "n2",
+      "to": "n5",
+      "length_m": 55.6,
+      "street_name": "West Campus Walk",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e5",
+      "from": "n3",
+      "to": "n6",
+      "length_m": 55.6,
+      "street_name": "East Campus Walk",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e6",
+      "from": "n4",
+      "to": "n5",
+      "length_m": 109.81,
+      "street_name": "South Courtyard Walk",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e7",
+      "from": "n4",
+      "to": "n6",
+      "length_m": 109.81,
+      "street_name": "Clinic Access Path",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e8",
+      "from": "n4",
+      "to": "n7",
+      "length_m": 55.6,
+      "street_name": "Central Promenade",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e9",
+      "from": "n5",
+      "to": "n8",
+      "length_m": 55.6,
+      "street_name": "West Campus Walk",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e10",
+      "from": "n6",
+      "to": "n9",
+      "length_m": 55.6,
+      "street_name": "East Campus Walk",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e11",
+      "from": "n7",
+      "to": "n8",
+      "length_m": 109.81,
+      "street_name": "Administration Way",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e12",
+      "from": "n7",
+      "to": "n9",
+      "length_m": 109.81,
+      "street_name": "Health Services Lane",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e13",
+      "from": "n7",
+      "to": "n12",
+      "length_m": 55.6,
+      "street_name": "Central Promenade",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e14",
+      "from": "n8",
+      "to": "n10",
+      "length_m": 76.87,
+      "street_name": "West Gate Lane",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": "Curb cut ahead"
+    },
+    {
+      "id": "e15",
+      "from": "n8",
+      "to": "n13",
+      "length_m": 55.6,
+      "street_name": "West Campus Walk",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e16",
+      "from": "n9",
+      "to": "n11",
+      "length_m": 76.87,
+      "street_name": "Park Entry Path",
+      "bidirectional": true,
+      "surface": "gravel",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e17",
+      "from": "n9",
+      "to": "n14",
+      "length_m": 55.6,
+      "street_name": "East Campus Walk",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e18",
+      "from": "n11",
+      "to": "n15",
+      "length_m": 55.6,
+      "street_name": "Central Park Trail",
+      "bidirectional": true,
+      "surface": "gravel",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e19",
+      "from": "n12",
+      "to": "n13",
+      "length_m": 109.81,
+      "street_name": "Cafe Terrace",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": "Outdoor tables along north side"
+    },
+    {
+      "id": "e20",
+      "from": "n12",
+      "to": "n14",
+      "length_m": 109.81,
+      "street_name": "Library East Steps",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": true,
+      "hazard_note": "Four stone steps with handrail"
+    },
+    {
+      "id": "e21",
+      "from": "n12",
+      "to": "n16",
+      "length_m": 55.6,
+      "street_name": "Central Promenade",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e22",
+      "from": "n13",
+      "to": "n17",
+      "length_m": 55.6,
+      "street_name": "West Campus Walk",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e23",
+      "from": "n14",
+      "to": "n15",
+      "length_m": 76.87,
+      "street_name": "Park Connector",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e24",
+      "from": "n14",
+      "to": "n18",
+      "length_m": 55.6,
+      "street_name": "East Campus Walk",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e25",
+      "from": "n16",
+      "to": "n17",
+      "length_m": 109.81,
+      "street_name": "North Lawn Path",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e26",
+      "from": "n16",
+      "to": "n18",
+      "length_m": 109.81,
+      "street_name": "North Lawn Path",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e27",
+      "from": "n16",
+      "to": "n20",
+      "length_m": 55.6,
+      "street_name": "Central Promenade",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e28",
+      "from": "n17",
+      "to": "n19",
+      "length_m": 76.87,
+      "street_name": "Law Court Walk",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e29",
+      "from": "n17",
+      "to": "n21",
+      "length_m": 55.6,
+      "street_name": "West Campus Walk",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e30",
+      "from": "n18",
+      "to": "n22",
+      "length_m": 55.6,
+      "street_name": "East Campus Walk",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e31",
+      "from": "n20",
+      "to": "n21",
+      "length_m": 109.81,
+      "street_name": "North Avenue",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e32",
+      "from": "n20",
+      "to": "n22",
+      "length_m": 109.81,
+      "street_name": "North Avenue",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e33",
+      "from": "n20",
+      "to": "n23",
+      "length_m": 55.6,
+      "street_name": "North Gate Approach",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e34",
+      "from": "n22",
+      "to": "n24",
+      "length_m": 55.6,
+      "street_name": "North Transit Walk",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": null
+    },
+    {
+      "id": "e35",
+      "from": "n23",
+      "to": "n24",
+      "length_m": 109.81,
+      "street_name": "North Perimeter Walk",
+      "bidirectional": true,
+      "surface": "paved",
+      "steps": false,
+      "hazard_note": "Crosswalk near bus stop"
+    }
+  ],
+  "pois": [
+    {
+      "id": "poi_main_gate",
+      "name": "Main Gate",
+      "aliases": [
+        "South Gate",
+        "Front Gate",
+        "Entrance"
+      ],
+      "category": "gate",
+      "node_id": "n1",
+      "lat": 9.04596,
+      "lng": 38.7635,
+      "entrance_description": "Wide pedestrian gate with tactile strip along the center."
+    },
+    {
+      "id": "poi_north_gate",
+      "name": "North Gate",
+      "aliases": [
+        "Back Gate",
+        "Northern Gate"
+      ],
+      "category": "gate",
+      "node_id": "n23",
+      "lat": 9.04905,
+      "lng": 38.7635,
+      "entrance_description": "Pedestrian turnstile on the left, wide accessible gate on the right."
+    },
+    {
+      "id": "poi_main_library",
+      "name": "Main Library",
+      "aliases": [
+        "Library",
+        "Central Library",
+        "Study Hall"
+      ],
+      "category": "education",
+      "node_id": "n12",
+      "lat": 9.04754,
+      "lng": 38.76358,
+      "entrance_description": "Automatic sliding glass doors on the south side; ramp on the right."
+    },
+    {
+      "id": "poi_law_library",
+      "name": "Law Library",
+      "aliases": [
+        "Legal Library",
+        "Law School"
+      ],
+      "category": "education",
+      "node_id": "n19",
+      "lat": 9.04804,
+      "lng": 38.76175,
+      "entrance_description": "Double wooden doors two meters north of the court."
+    },
+    {
+      "id": "poi_science_building",
+      "name": "Science Building",
+      "aliases": [
+        "Science Hall",
+        "Physics Building",
+        "Lab Building"
+      ],
+      "category": "education",
+      "node_id": "n18",
+      "lat": 9.04802,
+      "lng": 38.7646,
+      "entrance_description": "Covered walkway leading directly to double glass doors."
+    },
+    {
+      "id": "poi_social_science",
+      "name": "Social Science Building",
+      "aliases": [
+        "Social Sciences",
+        "Arts Building"
+      ],
+      "category": "education",
+      "node_id": "n17",
+      "lat": 9.04802,
+      "lng": 38.7624,
+      "entrance_description": "Ramp on the west side and wide main entry straight ahead."
+    },
+    {
+      "id": "poi_student_cafe",
+      "name": "Student Cafe",
+      "aliases": [
+        "Cafeteria",
+        "Coffee Shop",
+        "Dining Hall",
+        "Canteen"
+      ],
+      "category": "food",
+      "node_id": "n13",
+      "lat": 9.04752,
+      "lng": 38.7624,
+      "entrance_description": "Level entry with push doors; seating area begins immediately inside."
+    },
+    {
+      "id": "poi_health_clinic",
+      "name": "Health Clinic",
+      "aliases": [
+        "Clinic",
+        "Medical Center",
+        "Infirmary",
+        "Doctor"
+      ],
+      "category": "health",
+      "node_id": "n6",
+      "lat": 9.0465,
+      "lng": 38.7646,
+      "entrance_description": "Accessible ramp directly ahead with reception desk inside."
+    },
+    {
+      "id": "poi_pharmacy",
+      "name": "Campus Pharmacy",
+      "aliases": [
+        "Pharmacy",
+        "Drugstore",
+        "Chemist"
+      ],
+      "category": "health",
+      "node_id": "n9",
+      "lat": 9.04702,
+      "lng": 38.7646,
+      "entrance_description": "Step-free entrance facing west."
+    },
+    {
+      "id": "poi_bookstore",
+      "name": "Campus Bookstore",
+      "aliases": [
+        "Bookstore",
+        "Book Shop",
+        "Stationery"
+      ],
+      "category": "shop",
+      "node_id": "n5",
+      "lat": 9.0465,
+      "lng": 38.7624,
+      "entrance_description": "Single wide entrance door on the east wall."
+    },
+    {
+      "id": "poi_admin_office",
+      "name": "Administration Office",
+      "aliases": [
+        "Admin",
+        "Registrar",
+        "Student Services"
+      ],
+      "category": "office",
+      "node_id": "n8",
+      "lat": 9.047,
+      "lng": 38.7624,
+      "entrance_description": "Information desk is five meters inside the main lobby."
+    },
+    {
+      "id": "poi_bank_atm",
+      "name": "Bank ATM",
+      "aliases": [
+        "ATM",
+        "Cash Machine",
+        "Bank"
+      ],
+      "category": "service",
+      "node_id": "n2",
+      "lat": 9.04602,
+      "lng": 38.76242,
+      "entrance_description": "Talking ATM kiosk with headphone jack under the awning."
+    },
+    {
+      "id": "poi_south_bus_stop",
+      "name": "South Bus Stop",
+      "aliases": [
+        "Bus Stop South",
+        "Main Bus Stop",
+        "Transit Stop"
+      ],
+      "category": "transit",
+      "node_id": "n3",
+      "lat": 9.04595,
+      "lng": 38.76455,
+      "entrance_description": "Covered shelter with tactile curb edge along the roadway."
+    },
+    {
+      "id": "poi_north_bus_stop",
+      "name": "North Bus Stop",
+      "aliases": [
+        "Bus Stop North",
+        "Shuttle Stop"
+      ],
+      "category": "transit",
+      "node_id": "n24",
+      "lat": 9.04905,
+      "lng": 38.76455,
+      "entrance_description": "Bench under the canopy on the north edge of the walkway."
+    },
+    {
+      "id": "poi_central_park",
+      "name": "Central Park",
+      "aliases": [
+        "Park",
+        "Garden",
+        "Botanical Garden"
+      ],
+      "category": "park",
+      "node_id": "n15",
+      "lat": 9.0475,
+      "lng": 38.7653,
+      "entrance_description": "Gravel trail opening into shaded benches."
+    },
+    {
+      "id": "poi_engineering_hall",
+      "name": "Engineering Hall",
+      "aliases": [
+        "Engineering",
+        "Computer Lab",
+        "Tech Building"
+      ],
+      "category": "education",
+      "node_id": "n22",
+      "lat": 9.04852,
+      "lng": 38.7646,
+      "entrance_description": "Wide sliding doors facing west across the quad."
+    },
+    {
+      "id": "poi_auditorium",
+      "name": "Main Auditorium",
+      "aliases": [
+        "Auditorium",
+        "Hall",
+        "Theater"
+      ],
+      "category": "landmark",
+      "node_id": "n21",
+      "lat": 9.04852,
+      "lng": 38.76242,
+      "entrance_description": "Double glass foyer doors at the top of the gentle ramp."
+    }
+  ]
+}
