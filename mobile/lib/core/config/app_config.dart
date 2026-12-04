@@ -33,6 +33,16 @@ class AppConfig {
     defaultValue: '',
   );
 
+  static const String _defineTimeoutMs = String.fromEnvironment(
+    'DETECTION_TIMEOUT_MS',
+    defaultValue: '',
+  );
+
+  static const String _defineMaxFrameAgeMs = String.fromEnvironment(
+    'MAX_FRAME_AGE_MS',
+    defaultValue: '',
+  );
+
   static bool _envLoaded = false;
 
   /// Loads `mobile/.env` bundled in app assets. Gracefully falls back if absent
@@ -98,16 +108,22 @@ class AppConfig {
   /// Detection polling cadence (3–5 FPS => 200–333 ms min spacing).
   static const Duration minFrameInterval = Duration(milliseconds: 220);
 
-  /// Max network timeout per detection request (defaults to 1.5 s; configurable via `.env`).
+  /// Max network timeout per detection request (defaults to 1.5 s; overridable via --dart-define or `.env`).
   static Duration get detectionTimeout {
-    final ms = int.tryParse(_readEnv('DETECTION_TIMEOUT_MS')) ?? 1500;
+    final raw = _defineTimeoutMs.trim().isNotEmpty
+        ? _defineTimeoutMs.trim()
+        : _readEnv('DETECTION_TIMEOUT_MS');
+    final ms = int.tryParse(raw) ?? 1500;
     return Duration(milliseconds: ms.clamp(800, 15000));
   }
 
-  /// Stale threshold beyond which late frames are discarded (defaults to 1.5 s; configurable via `.env`).
+  /// Stale threshold beyond which late frames are discarded (defaults to 1.5 s; overridable via --dart-define or `.env`).
   static Duration get maxFrameAge {
-    final ms = int.tryParse(_readEnv('MAX_FRAME_AGE_MS')) ?? 1500;
-    return Duration(milliseconds: ms.clamp(800, 15000));
+    final raw = _defineMaxFrameAgeMs.trim().isNotEmpty
+        ? _defineMaxFrameAgeMs.trim()
+        : _readEnv('MAX_FRAME_AGE_MS');
+    final ms = int.tryParse(raw) ?? 1500;
+    return Duration(milliseconds: ms.clamp(800, 16000));
   }
 
   /// Returns a normalized base URL without trailing slash.

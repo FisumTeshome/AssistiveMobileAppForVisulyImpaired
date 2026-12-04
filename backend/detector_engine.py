@@ -11,10 +11,13 @@ from __future__ import annotations
 
 import logging
 import os
+import shutil
 import time
+import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import cv2
 import numpy as np
@@ -153,7 +156,15 @@ class DetectorEngine:
 
         if explicit:
             return _resolve_candidate(explicit)
+
+        # Optional remote model auto-download (keeps large .onnx/.pt files out of Git)
+        model_url = os.getenv("MODEL_URL", "").strip()
         env_path = os.getenv("MODEL_PATH", "").strip()
+        if model_url:
+            downloaded = self._ensure_downloaded_model(model_url, env_path or None)
+            if downloaded:
+                return downloaded
+
         if env_path:
             resolved_env = _resolve_candidate(env_path)
             if Path(resolved_env).exists():
@@ -187,6 +198,49 @@ class DetectorEngine:
             if cand.exists():
                 return str(cand)
         return "yolov8n.pt"
+
+    def _ensure_downloaded_model(
+        self, model_url: str, target_path_hint: str | None = None
+    ) -> str:
+        """Downloads an ONNX/PT model from MODEL_URL once and caches it on disk."""
+        base = Path(__file__).resolve().parent
+        parsed = urlparse(model_url)
+        url_name = Path(parsed.path).name or "model.onnx"
+        if not (url_name.endswith(".onnx") or url_name.endswith(".pt")):
+            url_name = "model.onnx"
+
+        if target_path_hint:
+            p = Path(target_path_hint)
+            dest = p if p.is_absolute() else base / p
+        else:
+            dest = base / "models" / url_name
+
+        if dest.exists() and dest.stat().st_size > 0:
+            logger.info("Using cached model at %s", dest)
+            return str(dest)
+
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tmp_path = dest.with_suffix(dest.suffix + ".part")
+        logger.info("Downloading model from %s -> %s", model_url, dest)
+        t0 = time.perf_counter()
+        req = urllib.request.Request(
+            model_url,
+            headers={"User-Agent": "GuideSight-Backend/1.1"},
+        )
+        with urllib.request.urlopen(req, timeout=180) as resp, open(tmp_path, "wb") as out:
+            shutil.copyfileobj(resp, out, length=1024 * 1024)
+        if tmp_path.stat().st_size == 0:
+            tmp_path.unlink(missing_ok=True)
+            raise RuntimeError(f"Downloaded empty model file from {model_url}")
+        tmp_path.replace(dest)
+        size_mb = dest.stat().st_size / (1024 * 1024)
+        logger.info(
+            "Downloaded model %.1f MB in %.1fs -> %s",
+            size_mb,
+            time.perf_counter() - t0,
+            dest,
+        )
+        return str(dest)
 
     def _load_onnx(self, onnx_path: str) -> None:
         import onnxruntime as ort

@@ -130,3 +130,20 @@ def test_pinhole_estimator_direction_and_distance():
     assert right["direction"] == "right"
     assert right["angle_deg"] > 0
 
+
+def test_model_url_download_and_cache(tmp_path: Path):
+    src = tmp_path / "source_model.onnx"
+    src.write_bytes(b"fake-onnx-binary-payload")
+    dest = tmp_path / "cached" / "yolov8l.onnx"
+
+    engine = DetectorEngine(backend_hint="mock")
+    resolved = engine._ensure_downloaded_model(src.as_uri(), str(dest))
+    assert resolved == str(dest)
+    assert dest.exists()
+    assert dest.read_bytes() == b"fake-onnx-binary-payload"
+
+    # Second call reuses cache without overwriting
+    src.unlink()
+    resolved_again = engine._ensure_downloaded_model(src.as_uri(), str(dest))
+    assert resolved_again == str(dest)
+

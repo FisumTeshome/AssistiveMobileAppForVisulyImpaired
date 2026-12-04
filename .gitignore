@@ -10,6 +10,7 @@ backend/*_openvino_model/
 backend/models/*.pt
 backend/models/*.onnx
 backend/models/*.tflite
+backend/yolov8/*.pt
 backend/yolov8/*.onnx
 backend/yolov8/*.onnx
 backend/yolov8/*.tflite

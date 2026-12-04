@@ -1,0 +1,1 @@
+# Keep yolov8/ directory present in Docker builds when large .pt/.onnx weights are hosted remotely via MODEL_URL.

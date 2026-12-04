@@ -1,0 +1,31 @@
+# Render Blueprint for GuideSight Backend
+# IMPORTANT MEMORY WARNING:
+# - Render Free (512 MB RAM / 0.1 vCPU) WILL OOM-crash with yolov8l.onnx (167 MB FP32 weights).
+#   Use `plan: standard` (2 GB RAM) for yolov8l.onnx, OR deploy for FREE on Hugging Face Spaces
+#   Docker (16 GB RAM / 2 vCPU free) — see docs/DEPLOYMENT.md!
+# - Set MODEL_URL in the Render Dashboard to your hosted yolov8l.onnx URL (e.g., Hugging Face Hub
+#   or GitHub Release asset) so large model weights never need to be stored in Git.
+
+services:
+  - type: web
+    name: guidesight-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: standard
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: MODEL_URL
+        sync: false
+      - key: MODEL_PATH
+        value: models/yolov8l.onnx
+      - key: INFERENCE_SIZE
+        value: "480"
+      - key: CONF_THRESHOLD
+        value: "0.25"
+      - key: ORT_INTRA_OP_THREADS
+        value: "2"
+      - key: GUIDESIGHT_API_KEY
+        sync: false
