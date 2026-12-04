@@ -1,0 +1,7 @@
+# Copy this file to mobile/android/key.properties (gitignored) and fill in your local keystore values.
+# NEVER commit key.properties or any .jks/.keystore file to version control.
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=guidesight
+storeFile=guidesight-release.jks
+

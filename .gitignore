@@ -1,0 +1,48 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+backend/*.pt
+backend/*.onnx
+backend/*_openvino_model/
+backend/models/*.pt
+backend/models/*.onnx
+backend/models/*.tflite
+backend/yolov8/*.pt
+backend/yolov8/*.onnx
+backend/yolov8/*.onnx
+backend/yolov8/*.tflite
+
+# Secrets & Android Release Signing (NEVER COMMIT)
+*.jks
+*.keystore
+*.p12
+key.properties
+mobile/android/key.properties
+mobile/android/app/*.jks
+mobile/android/app/*.keystore
+.env
+.env.*
+!.env.example
+!mobile/.env.example
+!backend/.env.example
+
+# Flutter / Dart
+mobile/.dart_tool/
+mobile/.packages
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+

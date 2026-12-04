@@ -1,0 +1,2 @@
+# Keep models/ directory present in Docker build context; place exported best.onnx or yolov8n.onnx here.
+
