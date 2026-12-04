@@ -33,6 +33,11 @@ def main() -> None:
     )
     parser.add_argument("--out-dir", type=Path, default=Path("backend/models"), help="Output directory")
     parser.add_argument("--copy-tflite-to", type=Path, default=None, help="Optional mobile asset path")
+    parser.add_argument(
+        "--quantize-int8",
+        action="store_true",
+        help="Also generate a dynamic INT8 quantized .onnx (~4x smaller RAM & disk for 512MB free hosts)",
+    )
     args = parser.parse_args()
 
     from ultralytics import YOLO
@@ -48,6 +53,16 @@ def main() -> None:
             if exported.resolve() != dest.resolve():
                 shutil.copy2(exported, dest)
             print(f"Saved ONNX model: {dest}")
+            if args.quantize_int8:
+                from onnxruntime.quantization import QuantType, quantize_dynamic
+
+                int8_dest = dest.with_name(f"{dest.stem}_int8.onnx")
+                quantize_dynamic(
+                    model_input=str(dest),
+                    model_output=str(int8_dest),
+                    weight_type=QuantType.QUInt8,
+                )
+                print(f"Saved INT8 ONNX model: {int8_dest}")
         elif fmt == "openvino":
             exported = Path(model.export(format="openvino", imgsz=args.imgsz, half=False))
             dest = args.out_dir / exported.name
