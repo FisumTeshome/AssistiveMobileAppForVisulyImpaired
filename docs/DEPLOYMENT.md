@@ -39,12 +39,11 @@ git push
 
 ## 2. Memory & Free-Tier Reality Check (`yolov8l` vs `yolov8n`)
 
-| Host & Plan | RAM / vCPU | Works with `yolov8l.onnx` (167 MB)? | Notes |
+| Host & Plan | RAM / vCPU | `yolov8l.onnx` (FP32, 167 MB, ~505 MB RSS) | `yolov8l_int8.onnx` (INT8, 44 MB, ~206 MB RSS) |
 |---|---|---|---|
-| **Hugging Face Spaces (Docker — FREE)** | **16 GB RAM / 2 vCPU** | **YES (Best FREE option!)** | Built-in HTTPS (`https://<user>-<space>.hf.space`), zero OOM risk, sleeps after 48h idle. |
-| **Render Free Web Service** | **512 MB RAM / 0.1 vCPU** | **NO — OOM Crash (`Exit 137`)** | 512 MB RAM is too small for `yolov8l.onnx` (~650–900 MB active RAM). Only works if you retrain/export a smaller **`yolov8n.onnx` (~12 MB)**. |
-| **Render Standard (\$25/mo)** | **2 GB RAM / 1 vCPU** | **YES** | Included Blueprint in [`render.yaml`](../render.yaml). |
-| **Google Cloud Run** | **2 GiB RAM / 2 vCPU** | **YES** | Pay-per-request (generous free tier), built-in HTTPS. |
+| **Render Free Web Service** | 512 MB RAM / 0.1 vCPU | **NO — OOM Crash (`Exit 137`)** | **YES — Fits with ~300 MB headroom!** |
+| **Render Standard (\$25/mo)** | 2 GB RAM / 1 vCPU | **YES** | **YES** |
+| **Google Cloud Run** | 2 GiB RAM / 2 vCPU | **YES** | **YES** |
 
 > **Speed Note**: Because `yolov8l` is a 165 GFLOPs Large backbone, CPU inference takes ~2–5 seconds per frame on 2 vCPUs. When building your portfolio APK against a CPU deployment, pass `--dart-define=DETECTION_TIMEOUT_MS=8000 --dart-define=MAX_FRAME_AGE_MS=8500` (or set them in `mobile/.env`). For real-time 3–5 FPS on CPU, retrain a lightweight `yolov8n` or `yolov8s` checkpoint on your same 84-class dataset, or deploy `yolov8l` on a GPU Space / Cloud Run GPU.
 
